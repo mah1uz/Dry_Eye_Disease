@@ -1,0 +1,20 @@
+{
+ "n_shuffles": 100,
+ "real_share_nonocular": 51.3489990234375,
+ "real_share_mean_of_splits": 51.345848083496094,
+ "null_share_mean": 50.68439865112305,
+ "null_share_min": 48.73457717895508,
+ "null_share_max": 53.23260498046875,
+ "p_share": 0.25742574257425743,
+ "real_sum": 0.6526352167129517,
+ "null_sum_mean": 0.6387860774993896,
+ "real_ocular_mean": 0.20611470937728882,
+ "null_ocular_mean": 0.2070198953151703,
+ "n_above_null_q95": 3,
+ "above": [
+  "Systolic BP",
+  "Alcohol consumption",
+  "Smart device before bed"
+ ],
+ "below_null_mean": 14
+}

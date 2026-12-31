@@ -1,0 +1,11 @@
+Model,outer_fold,auc_predefined,auc_tuned,best
+Logistic Regression,1,0.592001084948917,0.5922215190145909,"{""classifier__C"": 0.01, ""classifier__class_weight"": null}"
+XGBoost,1,0.5895317498245568,0.5843571462399201,"{""subsample"": 1.0, ""reg_lambda"": 1, ""n_estimators"": 250, ""min_child_weight"": 1, ""max_depth"": 6, ""learning_rate"": 0.01, ""colsample_bytree"": 0.7}"
+Logistic Regression,2,0.5862224626719091,0.5860243214092496,"{""classifier__C"": 1, ""classifier__class_weight"": null}"
+XGBoost,2,0.5951140518337543,0.5849550047037013,"{""subsample"": 0.7, ""reg_lambda"": 1, ""n_estimators"": 100, ""min_child_weight"": 20, ""max_depth"": 2, ""learning_rate"": 0.01, ""colsample_bytree"": 0.5}"
+Logistic Regression,3,0.58843475294369,0.58843475294369,"{""classifier__C"": 0.001, ""classifier__class_weight"": null}"
+XGBoost,3,0.591034710903283,0.5855927180501521,"{""subsample"": 0.7, ""reg_lambda"": 5, ""n_estimators"": 250, ""min_child_weight"": 1, ""max_depth"": 1, ""learning_rate"": 0.03, ""colsample_bytree"": 1.0}"
+Logistic Regression,4,0.6053003419366932,0.6053908355795148,"{""classifier__C"": 0.0001, ""classifier__class_weight"": null}"
+XGBoost,4,0.5867603491330925,0.5989330368589225,"{""subsample"": 0.85, ""reg_lambda"": 20, ""n_estimators"": 500, ""min_child_weight"": 5, ""max_depth"": 2, ""learning_rate"": 0.05, ""colsample_bytree"": 0.85}"
+Logistic Regression,5,0.6078815653676519,0.6080965954998805,"{""classifier__C"": 0.0001, ""classifier__class_weight"": null}"
+XGBoost,5,0.599584591087238,0.6038550291841999,"{""subsample"": 1.0, ""reg_lambda"": 20, ""n_estimators"": 250, ""min_child_weight"": 20, ""max_depth"": 6, ""learning_rate"": 0.03, ""colsample_bytree"": 0.85}"

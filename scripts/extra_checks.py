@@ -5,7 +5,7 @@ same model settings) and runs the extra checks used in the paper:
   1. Reproduction check of the held-out ROC-AUC values reported in the notebook.
   2. Label-permutation test (Ojala & Garriga, 2010) for the No-Ocular feature set.
   3. Ocular-symptom AUC ceiling: DED rate in each of the 8 symptom patterns.
-  4. Figures with readable fonts: held-out ROC, SHAP stability, calibration.
+  4. SHAP values of the 15 refits, and the calibration figure (Fig. 4).
 
 Usage:  python extra_checks.py Dry_Eye_Dataset.csv OUTPUT_DIR
 """
@@ -18,7 +18,7 @@ from sklearn.model_selection import train_test_split, StratifiedKFold, RepeatedS
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import roc_auc_score, roc_curve
+from sklearn.metrics import roc_auc_score
 from sklearn.calibration import calibration_curve
 from sklearn.base import clone
 from xgboost import XGBClassifier
@@ -106,24 +106,9 @@ log["ceiling"] = {"pattern_rate_auc_test":ceiling_test,"pattern_rate_auc_full_in
                   "pattern_table":tab.reset_index().rename(columns={"index":"pattern"}).to_dict(orient="records")}
 print(log["ceiling"])
 
-# ---------------- 4a. ROC figure ----------------
 plt.rcParams.update({"font.family":"serif","font.size":8,"axes.spines.top":False,"axes.spines.right":False,"pdf.fonttype":42})
-COL = {"All Features":"#2a78d6","No Ocular Symptoms":"#eb6834","Ocular Symptoms Only":"#1baf7a"}
-LAB = {"All Features":"All (26)","No Ocular Symptoms":"No ocular (23)","Ocular Symptoms Only":"Ocular only (3)"}
-fig, ax = plt.subplots(1,2,figsize=(3.5,1.95),sharey=True)
-for k,(m,title) in enumerate([("Logistic Regression","(a) LR"),("XGBoost","(b) XGBoost")]):
-    for c in CFG:
-        fpr,tpr,_ = roc_curve(yte, probs[(m,c)])
-        ax[k].plot(fpr,tpr,lw=1.3,color=COL[c],label=LAB[c],
-                   ls="--" if c=="Ocular Symptoms Only" else "-")
-    ax[k].plot([0,1],[0,1],ls=":",lw=0.8,color="#777")
-    ax[k].set_title(title,fontsize=7.5); ax[k].set_xlabel("False positive rate",fontsize=7)
-    ax[k].legend(frameon=False,fontsize=5.6,loc="lower right",handlelength=1.6)
-    ax[k].tick_params(labelsize=6)
-ax[0].set_ylabel("True positive rate",fontsize=7)
-fig.tight_layout(pad=0.3); fig.savefig(figdir/"roc_test.pdf",bbox_inches="tight"); fig.savefig(out/"roc_test.png",dpi=150,bbox_inches="tight")
 
-# ---------------- 4b. SHAP stability figure (15 validation-fold refits) ----------------
+# ---------------- 4a. SHAP of the 15 validation-fold refits ----------------
 import shap
 rs = RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=SEED)
 Xall = Xtr[ALL]; rows = []
@@ -133,19 +118,9 @@ for s,(tri,vai) in enumerate(rs.split(Xall, ytr), start=1):
     imp = np.abs(sv).mean(axis=0)
     for f,v in zip(ALL, imp): rows.append({"Split":s,"Feature":f,"MeanAbsSHAP":v})
 st = pd.DataFrame(rows); st.to_csv(out/"shap_stability_folds.csv",index=False)
-order = st.groupby("Feature")["MeanAbsSHAP"].mean().sort_values(ascending=False).index[:10].tolist()
-short = {"Discomfort Eye-strain":"Eye strain","Redness in eye":"Redness","Itchiness/Irritation in eye":"Itchiness",
-         "Average screen time":"Screen time"}
-fig, ax = plt.subplots(figsize=(3.5,1.9))
-data = [st.loc[st.Feature==f,"MeanAbsSHAP"].values for f in order]
-bp_ = ax.boxplot(data, widths=0.55, patch_artist=True, medianprops=dict(color="black",lw=1), flierprops=dict(markersize=2.5))
-for i,b in enumerate(bp_["boxes"]): b.set_facecolor("#2a78d6" if order[i] in OC else "#b7d3f6"); b.set_linewidth(0.6)
-ax.set_xticks(range(1,11),[short.get(f,f) for f in order],rotation=40,ha="right",fontsize=6)
-ax.set_ylabel("Mean |SHAP|",fontsize=7); ax.tick_params(axis="y",labelsize=6)
-fig.tight_layout(pad=0.3); fig.savefig(figdir/"shap_stability.pdf",bbox_inches="tight"); fig.savefig(out/"shap_stability.png",dpi=150,bbox_inches="tight")
 log["shap_stability_mean"] = st.groupby("Feature")["MeanAbsSHAP"].mean().sort_values(ascending=False).round(4).to_dict()
 
-# ---------------- 4c. calibration figure (out-of-fold, training set) ----------------
+# ---------------- 4b. calibration figure (out-of-fold, training set) ----------------
 fig, ax = plt.subplots(figsize=(3.0,2.1))
 ax.plot([0,1],[0,1],ls=":",lw=0.8,color="#777",label="Perfect")
 log["calibration_oof_mean"] = {}

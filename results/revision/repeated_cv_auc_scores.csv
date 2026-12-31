@@ -1,0 +1,151 @@
+Model,Configuration,Evaluation,ROC_AUC
+Logistic Regression,All Features,1,0.592001084948917
+Logistic Regression,All Features,2,0.5862224626719091
+Logistic Regression,All Features,3,0.58843475294369
+Logistic Regression,All Features,4,0.6053003419366932
+Logistic Regression,All Features,5,0.6078815653676519
+Logistic Regression,All Features,6,0.6038080845915728
+Logistic Regression,All Features,7,0.6026660337632711
+Logistic Regression,All Features,8,0.5894254592569874
+Logistic Regression,All Features,9,0.5982133969374366
+Logistic Regression,All Features,10,0.5833814888789777
+Logistic Regression,All Features,11,0.6009919532955323
+Logistic Regression,All Features,12,0.5963694490294524
+Logistic Regression,All Features,13,0.5983120948872662
+Logistic Regression,All Features,14,0.5811665492403921
+Logistic Regression,All Features,15,0.6004128233801098
+Logistic Regression,All Features,16,0.5969961553199092
+Logistic Regression,All Features,17,0.5991485956091896
+Logistic Regression,All Features,18,0.5915511704118237
+Logistic Regression,All Features,19,0.5898552317175909
+Logistic Regression,All Features,20,0.6009359628200405
+Logistic Regression,All Features,21,0.5810474062401785
+Logistic Regression,All Features,22,0.6097857662208775
+Logistic Regression,All Features,23,0.6029425700472437
+Logistic Regression,All Features,24,0.5932371084264665
+Logistic Regression,All Features,25,0.5943057952559785
+Logistic Regression,No Ocular Symptoms,1,0.5015133315250851
+Logistic Regression,No Ocular Symptoms,2,0.4941638783309269
+Logistic Regression,No Ocular Symptoms,3,0.5059179626253889
+Logistic Regression,No Ocular Symptoms,4,0.5119966560444367
+Logistic Regression,No Ocular Symptoms,5,0.5049777967383505
+Logistic Regression,No Ocular Symptoms,6,0.5086206080019288
+Logistic Regression,No Ocular Symptoms,7,0.4989326216328907
+Logistic Regression,No Ocular Symptoms,8,0.4962159326250788
+Logistic Regression,No Ocular Symptoms,9,0.505815940239722
+Logistic Regression,No Ocular Symptoms,10,0.4921113244175549
+Logistic Regression,No Ocular Symptoms,11,0.5016584219159682
+Logistic Regression,No Ocular Symptoms,12,0.5001908186507786
+Logistic Regression,No Ocular Symptoms,13,0.500491907221646
+Logistic Regression,No Ocular Symptoms,14,0.508814727193986
+Logistic Regression,No Ocular Symptoms,15,0.4947783013481398
+Logistic Regression,No Ocular Symptoms,16,0.5097055569189173
+Logistic Regression,No Ocular Symptoms,17,0.5055626005782279
+Logistic Regression,No Ocular Symptoms,18,0.5028329893141555
+Logistic Regression,No Ocular Symptoms,19,0.49165627067079487
+Logistic Regression,No Ocular Symptoms,20,0.49838813585250397
+Logistic Regression,No Ocular Symptoms,21,0.5128006750793261
+Logistic Regression,No Ocular Symptoms,22,0.49125464770483507
+Logistic Regression,No Ocular Symptoms,23,0.505361444122441
+Logistic Regression,No Ocular Symptoms,24,0.5032773780975219
+Logistic Regression,No Ocular Symptoms,25,0.5036927870102839
+Logistic Regression,Ocular Symptoms Only,1,0.5893543692873349
+Logistic Regression,Ocular Symptoms Only,2,0.5887379952239341
+Logistic Regression,Ocular Symptoms Only,3,0.5848311664145391
+Logistic Regression,Ocular Symptoms Only,4,0.6009320845210624
+Logistic Regression,Ocular Symptoms Only,5,0.5994441104798103
+Logistic Regression,Ocular Symptoms Only,6,0.6003224709281049
+Logistic Regression,Ocular Symptoms Only,7,0.5984619930598869
+Logistic Regression,Ocular Symptoms Only,8,0.5893138971112727
+Logistic Regression,Ocular Symptoms Only,9,0.5944527396950364
+Logistic Regression,Ocular Symptoms Only,10,0.5885684983010896
+Logistic Regression,Ocular Symptoms Only,11,0.5999862228708953
+Logistic Regression,Ocular Symptoms Only,12,0.5949691071927001
+Logistic Regression,Ocular Symptoms Only,13,0.5929484970554486
+Logistic Regression,Ocular Symptoms Only,14,0.5764492449167351
+Logistic Regression,Ocular Symptoms Only,15,0.6071742067262632
+Logistic Regression,Ocular Symptoms Only,16,0.5938532477429188
+Logistic Regression,Ocular Symptoms Only,17,0.5974396272187513
+Logistic Regression,Ocular Symptoms Only,18,0.5901575050741393
+Logistic Regression,Ocular Symptoms Only,19,0.5898741922903725
+Logistic Regression,Ocular Symptoms Only,20,0.6038834700433723
+Logistic Regression,Ocular Symptoms Only,21,0.5779813492114746
+Logistic Regression,Ocular Symptoms Only,22,0.6105649782733797
+Logistic Regression,Ocular Symptoms Only,23,0.6038219295857641
+Logistic Regression,Ocular Symptoms Only,24,0.5895309628308135
+Logistic Regression,Ocular Symptoms Only,25,0.5952811874489627
+XGBoost,All Features,1,0.5895317498245568
+XGBoost,All Features,2,0.5951140518337543
+XGBoost,All Features,3,0.591034710903283
+XGBoost,All Features,4,0.5867603491330925
+XGBoost,All Features,5,0.599584591087238
+XGBoost,All Features,6,0.5834207319960907
+XGBoost,All Features,7,0.593358994062654
+XGBoost,All Features,8,0.5855996099201577
+XGBoost,All Features,9,0.5915144972970411
+XGBoost,All Features,10,0.5860794922013871
+XGBoost,All Features,11,0.5884584253602504
+XGBoost,All Features,12,0.6011448688304841
+XGBoost,All Features,13,0.5935913793044035
+XGBoost,All Features,14,0.5773888705746992
+XGBoost,All Features,15,0.5851036690862944
+XGBoost,All Features,16,0.5987195880638398
+XGBoost,All Features,17,0.6018558082957439
+XGBoost,All Features,18,0.5762594030951388
+XGBoost,All Features,19,0.5900428982959185
+XGBoost,All Features,20,0.5951618220248599
+XGBoost,All Features,21,0.5814783720599821
+XGBoost,All Features,22,0.5834818674900153
+XGBoost,All Features,23,0.6008183664889714
+XGBoost,All Features,24,0.5814169149855318
+XGBoost,All Features,25,0.6033581759928984
+XGBoost,No Ocular Symptoms,1,0.49856847017897354
+XGBoost,No Ocular Symptoms,2,0.5148416420569475
+XGBoost,No Ocular Symptoms,3,0.5108107595874527
+XGBoost,No Ocular Symptoms,4,0.4919598552963559
+XGBoost,No Ocular Symptoms,5,0.5082319050420041
+XGBoost,No Ocular Symptoms,6,0.4890936801725585
+XGBoost,No Ocular Symptoms,7,0.4882099487589465
+XGBoost,No Ocular Symptoms,8,0.5031790904109967
+XGBoost,No Ocular Symptoms,9,0.5160602515292348
+XGBoost,No Ocular Symptoms,10,0.4963748677607779
+XGBoost,No Ocular Symptoms,11,0.4976365765556316
+XGBoost,No Ocular Symptoms,12,0.5042516376806101
+XGBoost,No Ocular Symptoms,13,0.4880042695134684
+XGBoost,No Ocular Symptoms,14,0.508203033260723
+XGBoost,No Ocular Symptoms,15,0.48906642879766266
+XGBoost,No Ocular Symptoms,16,0.5005493630230465
+XGBoost,No Ocular Symptoms,17,0.5193919992281106
+XGBoost,No Ocular Symptoms,18,0.4846890646698622
+XGBoost,No Ocular Symptoms,19,0.5010559746273062
+XGBoost,No Ocular Symptoms,20,0.4912305196274248
+XGBoost,No Ocular Symptoms,21,0.49896154889373956
+XGBoost,No Ocular Symptoms,22,0.49260825404811215
+XGBoost,No Ocular Symptoms,23,0.5129351785166628
+XGBoost,No Ocular Symptoms,24,0.4946854376337205
+XGBoost,No Ocular Symptoms,25,0.507581859041069
+XGBoost,Ocular Symptoms Only,1,0.5928589265033216
+XGBoost,Ocular Symptoms Only,2,0.5901327374163068
+XGBoost,Ocular Symptoms Only,3,0.5890326226666713
+XGBoost,Ocular Symptoms Only,4,0.6033129291714876
+XGBoost,Ocular Symptoms Only,5,0.5960803324994991
+XGBoost,Ocular Symptoms Only,6,0.6043544338676275
+XGBoost,Ocular Symptoms Only,7,0.5912742033859757
+XGBoost,Ocular Symptoms Only,8,0.5869977980475332
+XGBoost,Ocular Symptoms Only,9,0.5969089957144796
+XGBoost,Ocular Symptoms Only,10,0.5981517750758961
+XGBoost,Ocular Symptoms Only,11,0.5709423125772273
+XGBoost,Ocular Symptoms Only,12,0.6010873647901254
+XGBoost,Ocular Symptoms Only,13,0.6056467675406707
+XGBoost,Ocular Symptoms Only,14,0.5869529713156698
+XGBoost,Ocular Symptoms Only,15,0.5864606428065096
+XGBoost,Ocular Symptoms Only,16,0.5915503145060254
+XGBoost,Ocular Symptoms Only,17,0.5962537948359218
+XGBoost,Ocular Symptoms Only,18,0.5888200515511877
+XGBoost,Ocular Symptoms Only,19,0.5984236869264696
+XGBoost,Ocular Symptoms Only,20,0.6045126163220367
+XGBoost,Ocular Symptoms Only,21,0.5800324193069243
+XGBoost,Ocular Symptoms Only,22,0.6104267101313935
+XGBoost,Ocular Symptoms Only,23,0.5998707343632084
+XGBoost,Ocular Symptoms Only,24,0.582315603043172
+XGBoost,Ocular Symptoms Only,25,0.6005642925013089
