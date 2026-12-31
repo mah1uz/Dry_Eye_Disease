@@ -9,8 +9,10 @@ Code, notebooks and result files for the paper of the same name.
 |---|---|
 | `notebooks/01_main_pipeline.ipynb` | Main pipeline: data audit, five feature groups, locked 80/20 split, baselines, ablation, incremental groups, repeated CV with Wilcoxon/Holm, SHAP and SHAP stability, calibration, held-out test |
 | `notebooks/02_extra_checks.ipynb` | Extra checks: label-permutation test, ocular pattern table, split sensitivity, add-one-feature test, screen-time re-run, paper figures |
-| `scripts/` | The same extra checks as command-line scripts |
-| `results/` | Result files quoted in the paper |
+| `notebooks/03_colab_verification.ipynb` | Independent Google Colab check of the revised numbers, with its output |
+| `scripts/` | The extra checks as command-line scripts, and the scripts added after review (see below) |
+| `results/` | Result files of the first version. Most are still quoted in the paper |
+| `results/revision/` | Result files added after review |
 | `figures/` | Paper figures (PDF) |
 | `data/` | Put the Kaggle CSV here (not included, see `data/README.md`) |
 
@@ -24,6 +26,37 @@ jupyter nbconvert --to notebook --execute notebooks/01_main_pipeline.ipynb --out
 jupyter nbconvert --to notebook --execute notebooks/02_extra_checks.ipynb --output-dir outputs
 ```
 
+
+## Branches
+
+| Branch | Content |
+|---|---|
+| `main` | Everything needed to reproduce the current paper |
+| `after-review` | The same content as `main` at the time of the revision |
+| `original` | The repository as it was before the review |
+
+## Added after review
+
+| Script | Paper | Output in `results/revision/` |
+|---|---|---|
+| `revision_checks.py` step `repcv` | Table IV: corrected resampled t-test (Nadeau and Bengio) with Holm | `repeated_cv_auc_scores.csv`, `table4_corrected_tests.csv` |
+| step `fig2` | Fig. 2 on the same 25 splits as Table IV | `fig2_repeated_cv.csv` |
+| step `addone` | Fig. 3: add-one-feature gains with XGBoost | `add_one_feature_xgb.csv` |
+| step `null` | SHAP null reference, 100 shuffles | `shap_null_summary.json`, `shap_null_reference.csv`, `shap_null_draws.csv` |
+| step `nested` | Nested CV. Selected settings of every fold are in the CSV | `nested_cv.csv` |
+| `make_revised_figures.py` | Redraws Fig. 2 and Fig. 3 | `figures/` |
+| `ling_table3_check.py` | Subgroup check of Ling et al., Table 3 | `ling_table3_check.csv` |
+
+```bash
+pip install -r requirements_revision.txt
+python scripts/revision_checks.py data/Dry_Eye_Dataset.csv results/revision
+python scripts/make_revised_figures.py results/revision results figures
+python scripts/ling_table3_check.py data/Dry_Eye_Dataset.csv results/revision/ling_table3_check.csv
+```
+
+`revision_checks.py` uses only the training rows. It takes about 40 minutes on two CPU cores, mostly for step `null`. Add step names at the end of the command to run only some steps.
+
+Notebook 01 still shows the Wilcoxon test of the first version. Table IV now comes from `revision_checks.py`. `make_shap_vs_gain.py` draws the first version of Fig. 3 (gains from Logistic Regression). Run `make_revised_figures.py` after it to get the current figure.
 
 ## Reproducibility notes
 
